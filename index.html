@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Interactive JS Registration & Inquiry Form | የምዝገባ ቅጽ</title>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- External CSS -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- External JavaScript -->
+<script src="js/script.js" defer></script>
+
+
+\</head>
+
+\<body>
+
+
+<!-- Top Navigation -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+
+            <span data-i18n="appTitle">EthioForm JS</span>
+        </div>
+
+        <div class="nav-actions">
+
+            <button type="button" class="inspect-btn" id="toggleInspectorBtn">
+                &lt;/&gt; JS
+            </button>
+
+            <div class="lang-switcher" role="group">
+
+                <button type="button" class="lang-btn active" id="langEnBtn" data-lang="en">
+                    English
+                </button>
+
+                <button type="button" class="lang-btn" id="langAmBtn" data-lang="am">
+                    አማርኛ
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-wrapper">
+
+    <section class="card">
+
+        <div class="card-banner">
+
+            <div class="banner-top">
+
+                <span class="badge" data-i18n="badge">
+                    Registration & Inquiry
+                </span>
+
+                <div class="draft-status" id="draftStatus">
+                    <span class="draft-dot"></span>
+                    <span data-i18n="draftSaved">Draft auto-saved</span>
+                </div>
+
+            </div>
+
+            <h1 data-i18n="heading">Create Your Account</h1>
+
+            <p data-i18n="subheading">
+                Complete the form below. Your progress is automatically saved locally in your browser.
+            </p>
+
+        </div>
+
+        <!-- Registration Form -->
+        <form id="appForm" class="form-body" novalidate>
+
+            <!-- Full Name and Email -->
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label class="form-label" for="fullName">
+                        <span>
+                            <span data-i18n="lblName">Full Name</span>
+                            <span class="required-star">*</span>
+                        </span>
+                    </label>
+
+                    <input type="text" id="fullName" name="fullName"
+                        class="form-control"
+                        placeholder="e.g. Abebe Kebede"
+                        autocomplete="name" required>
+
+                    <span class="error-msg" id="err-fullName" data-i18n="errName">
+                        Please enter your full name (at least 3 letters).
+                    </span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label class="form-label" for="email">
+                        <span>
+                            <span data-i18n="lblEmail">Email Address</span>
+                            <span class="required-star">*</span>
+                        </span>
+                    </label>
+
+                    <input type="email" id="email" name="email"
+                        class="form-control"
+                        placeholder="abebe@example.com"
+                        autocomplete="email" required>
+
+                    <span class="error-msg" id="err-email" data-i18n="errEmail">
+                        Please enter a valid email address.
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Phone and Password -->
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label class="form-label" for="phone">
+                        <span>
+                            <span data-i18n="lblPhone">Ethiopian Phone (+251 / 09)</span>
+                            <span class="required-star">*</span>
+                        </span>
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="phone-flag">🇪🇹 ET</span>
+
+                        <input type="tel" id="phone" name="phone"
+                            class="form-control has-prefix"
+                            placeholder="+251 911 223 344"
+                            maxlength="16" required>
+
+                    </div>
+
+                    <span class="error-msg" id="err-phone" data-i18n="errPhone">
+                        Enter a valid Ethiopian mobile number.
+                    </span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label class="form-label" for="password">
+                        <span>
+                            <span data-i18n="lblPassword">Account Password</span>
+                            <span class="required-star">*</span>
+                        </span>
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <input type="password" id="password" name="password"
+                            class="form-control"
+                            placeholder="••••••••"
+                            autocomplete="new-password" required>
+
+                        <button type="button" class="toggle-pw-btn" id="togglePwBtn">
+                            👁
+                        </button>
+
+                    </div>
+
+                    <div class="strength-meter">
+
+                        <div class="strength-bars" id="strengthBars">
+                            <div class="strength-bar"></div>
+                            <div class="strength-bar"></div>
+                            <div class="strength-bar"></div>
+                            <div class="strength-bar"></div>
+                        </div>
+
+                        <div class="strength-text">
+                            <span data-i18n="pwStrengthLabel">Strength:</span>
+                            <strong id="strengthLabel">—</strong>
+                        </div>
+
+                    </div>
+
+                    <span class="error-msg" id="err-password" data-i18n="errPassword">
+                        Password must be at least 8 characters with letters & numbers.
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+
+                <label class="form-label" for="category">
+                    <span>
+                        <span data-i18n="lblCategory">Inquiry / Registration Category</span>
+                        <span class="required-star">*</span>
+                    </span>
+                </label>
+
+                <select id="category" name="category" class="form-control" required>
+
+                    <option value="" disabled selected data-i18n="optSelect">
+                        Select a category...
+                    </option>
+
+                    <option value="membership" data-i18n="optMember">
+                        New Membership Registration
+                    </option>
+
+                    <option value="business" data-i18n="optBusiness">
+                        Business & Enterprise Inquiry
+                    </option>
+
+                    <option value="education" data-i18n="optEducation">
+                        Academic / Student Program
+                    </option>
+
+                    <option value="support" data-i18n="optSupport">
+                        Technical Support
+                    </option>
+
+                </select>
+
+                <span class="error-msg" id="err-category" data-i18n="errCategory">
+                    Please choose a category.
+                </span>
+
+            </div>
+
+            <!-- Dynamic Subcategory -->
+            <div class="dynamic-box" id="dynamicSubBox">
+
+                <div class="form-group">
+
+                    <label class="form-label" for="subCategory" id="subCategoryLabel">
+                        Specialization
+                    </label>
+
+                    <select id="subCategory" name="subCategory" class="form-control"></select>
+
+                </div>
+
+            </div>
+
+            <!-- Account Tier -->
+            <div class="form-group">
+
+                <span class="form-label" data-i18n="lblTier">
+                    Select Plan Tier
+                </span>
+
+                <div class="radio-grid" id="tierGroup">
+
+                    <label class="radio-card selected">
+                        <input type="radio" name="tier" value="starter" checked>
+
+                        <div>
+                            <span class="radio-title" data-i18n="tierStarter">Starter</span>
+                            <span class="radio-desc" data-i18n="tierStarterDesc">Free personal access</span>
+                        </div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="tier" value="pro">
+
+                        <div>
+                            <span class="radio-title" data-i18n="tierPro">Professional</span>
+                            <span class="radio-desc" data-i18n="tierProDesc">Advanced analytics</span>
+                        </div>
+                    </label>
+
+                    <label class="radio-card">
+                        <input type="radio" name="tier" value="enterprise">
+
+                        <div>
+                            <span class="radio-title" data-i18n="tierEnt">Organization</span>
+                            <span class="radio-desc" data-i18n="tierEntDesc">Multi-user team</span>
+                        </div>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+
+                <label class="form-label" for="message">
+
+                    <span data-i18n="lblMessage">Additional Notes / Message</span>
+
+                    <span class="char-counter" id="charCounter">0 / 300</span>
+
+                </label>
+
+                <textarea id="message" name="message"
+                    class="form-control"
+                    maxlength="300"
+                    placeholder="Write any specific details or questions here..."></textarea>
+
+            </div>
+
+            <!-- Checkboxes -->
+            <div class="checkbox-group">
+
+                <label class="checkbox-label">
+
+                    <input type="checkbox" id="updates" name="updates">
+
+                    <span data-i18n="chkUpdates">
+                        Receive SMS & email updates about new services.
+                    </span>
+
+                </label>
+
+                <div>
+
+                    <label class="checkbox-label">
+
+                        <input type="checkbox" id="terms" name="terms" required>
+
+                        <span>
+                            <span data-i18n="chkTerms">
+                                I confirm the details above are accurate and accept the Terms of Service.
+                            </span>
+
+                            <span class="required-star">*</span>
+                        </span>
+
+                    </label>
+
+                    <span class="error-msg" id="err-terms" data-i18n="errTerms">
+                        You must accept the Terms of Service to submit.
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <span data-i18n="btnSubmit">Submit Registration</span>
+                    →
+                </button>
+
+                <button type="button" class="btn btn-secondary" id="resetBtn" data-i18n="btnReset">
+                    Clear Form & Draft
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- JavaScript Inspector -->
+    <section class="inspector-drawer" id="inspectorDrawer">
+
+        <div class="inspector-header">
+
+            <span>script.js — Vanilla JavaScript</span>
+
+            <button type="button" class="inspect-btn" id="copyCodeBtn">
+                Copy JS
+            </button>
+
+        </div>
+
+        <pre class="inspector-code" id="inspectorCodeContent"></pre>
+
+    </section>
+
+</main>
+
+<!-- Confirmation Modal -->
+<div class="modal-backdrop" id="confirmationModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-header">
+
+            <div class="success-circle">✓</div>
+
+            <h2 id="modalTitle" data-i18n="modalTitle">
+                Submission Confirmed!
+            </h2>
+
+            <p data-i18n="modalSubtitle">
+                Your data has been validated and structured below.
+            </p>
+
+        </div>
+
+        <div class="summary-table" id="summaryTable"></div>
+
+        <div class="json-heading" data-i18n="jsonHeading">
+            Generated JSON Payload:
+        </div>
+
+        <pre class="json-preview" id="jsonPreview"></pre>
+
+        <div class="modal-actions">
+
+            <button type="button" class="btn btn-secondary" id="copyJsonBtn" data-i18n="btnCopyJson">
+                Copy JSON
+            </button>
+
+            <button type="button" class="btn btn-secondary" id="downloadJsonBtn" data-i18n="btnDownloadJson">
+                Download .JSON
+            </button>
+
+            <button type="button" class="btn btn-primary btn-full" id="closeModalBtn" data-i18n="btnNewForm">
+                Done & Start New Entry
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+
+\</body> \</html>
